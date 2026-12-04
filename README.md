@@ -1,5 +1,5 @@
 
-# INA240 Arduino Library
+# INA240 Arduino Library 
 
 [![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/your-username/INA240)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
