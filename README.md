@@ -878,7 +878,7 @@ peak-to-peak noise levels may be expected:
   ------------------------------------- ----------------------------
   Bench supply, shielded leads                               \~50 mA
   Bench supply, long unshielded leads                       \~200 mA
-  Motor drive nearby                                   \~500 mA--2 A
+  Motor drive nearby                                  \~500 mA--2 A
 
 ------------------------------------------------------------------------
 
