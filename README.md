@@ -38,42 +38,19 @@ platforms.
 
 ## Features 
 
-  -----------------------------------------------------------------------
-  Feature                             Details
-  ----------------------------------- -----------------------------------
-  DC current                          Signed or clamped readings;
-                                      blocking or non-blocking
-
-  Unidirectional mode                 REF1/REF2 = GND; measures positive
-                                      current only
-
-  Bidirectional mode                  REF1/REF2 = mid-supply; signed
-                                      current over a ± range
-
-  AC RMS                              True RMS of the AC component
-
-  AC amplitude                        Half peak-to-peak amplitude of the
-                                      AC component
-
-  AC frequency                        Zero-crossing detection with
-                                      hysteresis and period averaging
-
-  Automatic ADC setup                 `beginDefault()` configures ADC
-                                      resolution on supported ARM, RP2040
-                                      and ESP32 platforms
-
-  No dynamic memory                   Fixed-size state; no heap
-                                      allocation and no `String`
-
-  Non-blocking sampling               No `delay()` in the non-blocking
-                                      path; one `analogRead()` per
-                                      `update()`
-
-  All INA240 gain variants            A1 (20 V/V), A2 (50 V/V), A3 (100
-                                      V/V), A4 (200 V/V)
-
-  Flexible ADC resolution             Supports 10-bit AVR ADCs through
-                                      16-bit external ADC configurations
+ | Feature | Details |
+|---|---|
+| DC current | Signed or clamped readings; blocking or non-blocking |
+| Unidirectional mode | REF1/REF2 = GND; measures positive current only |
+| Bidirectional mode | REF1/REF2 = mid-supply; signed current over a ± range |
+| AC RMS | True RMS of the AC component |
+| AC amplitude | Half peak-to-peak amplitude of the AC component |
+| AC frequency | Zero-crossing detection with hysteresis and period averaging |
+| Automatic ADC setup | `beginDefault()` configures ADC resolution on supported ARM, RP2040 and ESP32 platforms |
+| No dynamic memory | Fixed-size state; no heap allocation and no `String` |
+| Non-blocking sampling | No `delay()` in the non-blocking path; one `analogRead()` per `update()` |
+| All INA240 gain variants | A1 (20 V/V), A2 (50 V/V), A3 (100 V/V), A4 (200 V/V) |
+| Flexible ADC resolution | Supports 10-bit AVR ADCs through 16-bit external ADC configurations |
   -----------------------------------------------------------------------
 
 ## Hardware Requirements
