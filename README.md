@@ -308,7 +308,7 @@ Choose it so the INA240 output remains within the usable ADC range.
 For REF = GND:
 
 
-![INA240](extra/UNID.png)
+![INA240](extras/UNID.png)
 
 ### Bidirectional configuration
 
@@ -316,7 +316,7 @@ For REF = GND:
 Use approximately:
 
 
-![INA240](extra/BID.png)
+![INA240](extras/BID.png)
 
 This helps keep the INA240 output clear of its output rails.
 
@@ -334,7 +334,7 @@ This helps keep the INA240 output clear of its output rails.
 
 Calculate the power dissipated by the shunt:
 
-![INA240](extra/SHUNTPOWER.png)
+![INA240](extras/SHUNTPOWER.png)
 
 
 > **Tip:** Select a shunt rated for at least 2× the calculated power.
@@ -614,7 +614,7 @@ not feed samples to the AC state machine.
 ### ADC resolution versus current resolution
 For a shunt of R and gain G, one ADC count is:
 
-![INA240](extra/RESOLUTION.png)
+![INA240](extras/RESOLUTION.png)
 
 For a 0.1 mΩ shunt, gain of 100 V/V, and a 3.3 V ADC reference:
 
