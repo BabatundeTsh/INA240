@@ -316,11 +316,12 @@ R_{\text{shunt}} =
 ### Bidirectional configuration
 
 For a mid-supply REF:
-
-\[ R\_{`\text{shunt}`{=tex}} =
-`\frac{V_{\text{ref}}/2 - V_{\text{headroom}}}`{=tex}
-{`\text{Gain}`{=tex} `\times `{=tex}I\_{`\text{max}`{=tex}}} \]
-
+</> LateX>
+\[
+R_{\text{shunt}} =
+\frac{V_{\text{ref}} - V_{\text{headroom}}}
+{\text{Gain} \times I_{\text{max}}}
+\]
 Use approximately:
 
 \[ V\_{`\text{headroom}`{=tex}} `\approx 0.2`{=tex}`\text{ V}`{=tex} \]
