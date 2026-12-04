@@ -307,31 +307,14 @@ Choose it so the INA240 output remains within the usable ADC range.
 
 For REF = GND:
 
-`\frac{V_{\text{ref}} - V_{\text{headroom}}}`{=tex} {`\text{Gain}`{=tex}
-`\times `{=tex}I\_{`\text{max}`{=tex}}} \]
-
-## Where
-
--   (R\_{`\text{shunt}`{=tex}}) = Shunt resistance (Ω)
--   (V\_{`\text{ref}`{=tex}}) = Available reference voltage (V)
--   (V\_{`\text{headroom}`{=tex}}) = Reserved output voltage headroom
-    (V)
--   (`\text{Gain}`{=tex}) = INA240 amplifier gain (V/V)
--   (I\_{`\text{max}`{=tex}}) = Maximum measurable current (A)
 
 
 ### Bidirectional configuration
 
-For a mid-supply REF:
-</> LateX>
-\[
-R_{\text{shunt}} =
-\frac{V_{\text{ref}} - V_{\text{headroom}}}
-{\text{Gain} \times I_{\text{max}}}
-\]
+
 Use approximately:
 
-\[ V\_{`\text{headroom}`{=tex}} `\approx 0.2`{=tex}`\text{ V}`{=tex} \]
+
 
 This helps keep the INA240 output clear of its output rails.
 
@@ -349,8 +332,7 @@ This helps keep the INA240 output clear of its output rails.
 
 Calculate the power dissipated by the shunt:
 
-\[ P = I\_{`\text{max}`{=tex}}\^2
-`\times `{=tex}R\_{`\text{shunt}`{=tex}} \]
+
 
 > **Tip:** Select a shunt rated for at least 2× the calculated power.
 > Use a low-TCR shunt (≤ 50 ppm/°C) for stable readings. For high
