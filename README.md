@@ -1,4 +1,9 @@
-# INA240 INA240 Arduino Library 
+INA240 Arduino Library
+https://img.shields.io/badge/License-MIT-yellow.svg
+https://img.shields.io/badge/Arduino-Compatible-00979D?logo=arduino&logoColor=white
+https://img.shields.io/badge/PlatformIO-Ready-orange?logo=platformio&logoColor=white
+https://img.shields.io/badge/Dynamic%20Memory-None-brightgreen
+
 A compact, dependency-free Arduino library for TI's INA240 current-sense amplifier. Supports DC (unidirectional and bidirectional), AC RMS, and AC frequency measurement, with both blocking and non-blocking read paths and automatic ADC resolution configuration.
 
 Table of Contents
@@ -45,7 +50,6 @@ All four gain variants	A1 (20), A2 (50), A3 (100), A4 (200)
 Any ADC resolution	10-bit AVR through 16-bit external ADC
 Hardware Requirements
 Required
-
 An INA240 current-sense amplifier (any variant: A1, A2, A3, A4)
 
 A shunt resistor (see Choosing a Shunt Resistor)
@@ -53,7 +57,6 @@ A shunt resistor (see Choosing a Shunt Resistor)
 An Arduino-compatible MCU with at least one analog input
 
 Optional but recommended
-
 A 1.65 V reference for bidirectional mode (buffered divider, or a small LDO/ref IC)
 
 A 3.3 V AREF source if using a 5 V board with a 3.3 V INA240
@@ -63,7 +66,6 @@ Kelvin (4-wire) shunt connections — essential above ~10 A
 Decoupling capacitors on VS (100 nF + 1 µF) near the INA240
 
 Supported boards (tested or known-compatible)
-
 Family	ADC bits	Notes
 Arduino Uno / Nano / Mega	10	Requires analogReference(EXTERNAL) if Vref ≠ 5 V
 Arduino Due / Zero / MKR	12	beginDefault() sets resolution
@@ -111,7 +113,8 @@ text
               REF1, REF2
                 │
               [100nF] to GND
-Important: Bidirectional mode requires the reference to be stable. Noise on REF translates directly into current-measurement noise.
+[!IMPORTANT]
+Bidirectional mode requires the reference to be stable. Noise on REF translates directly into current-measurement noise.
 
 Installation
 Arduino IDE (Library Manager method)
@@ -208,16 +211,66 @@ Choosing a Shunt Resistor
 Formula
 For a unidirectional (REF = GND) setup:
 
-$$
-R_{\text{shunt}} = \frac{V_{\text{ref}} - V_{\text{headroom}}}{\text{Gain} \times I_{\max}}
-$$
+R
+shunt
+=
+V
+ref
+−
+V
+headroom
+Gain
+×
+I
+max
+⁡
+R 
+shunt
+​
+ = 
+Gain×I 
+max
+​
+ 
+V 
+ref
+​
+ −V 
+headroom
+​
  
 ​
+ 
 For a bidirectional setup with mid-supply REF:
 
-$$
-R_{\text{shunt}} = \frac{V_{\text{ref}}/2 - V_{\text{headroom}}}{\text{Gain} \times I_{\max}}
-$$
+R
+shunt
+=
+V
+ref
+/
+2
+−
+V
+headroom
+Gain
+×
+I
+max
+⁡
+R 
+shunt
+​
+ = 
+Gain×I 
+max
+​
+ 
+V 
+ref
+​
+ /2−V 
+headroom
 ​
  
 ​
@@ -232,12 +285,24 @@ Gain	I_max	V_ref	Mode	R_shunt	P_shunt at I_max
 50 (A2)	50 A	3.3 V	Bidi	0.58 mΩ	1.45 W
 20 (A1)	5 A	5.0 V	Uni	24 mΩ	0.60 W
 Shunt power dissipation
-
-$$
-P = I_{\max}^{2} \times R_{\text{shunt}}
-$$
+P
+=
+I
+max
+⁡
+2
+×
+R
+shunt
+P=I 
+max
+2
+​
+ ×R 
+shunt
 ​
  
+[!TIP]
 Always use a shunt rated for at least 2× the calculated power, and use a low-TCR type (≤ 50 ppm/°C) for stable readings. For high currents (> 20 A), use Kelvin/four-wire connections — otherwise trace resistance will dominate the reading.
 
 API Reference
@@ -276,7 +341,7 @@ Method	Returns	Description
 startMeasurement(samples = 16)	void	Arm/restart the sampler. Safe to call anytime.
 update()	bool	One ADC read. Returns true on the tick the window completes.
 hasNewReading()	bool	One-shot flag; clears on call.
-hasReading()	bool	True after the first window completes (stays true).
+hasReading()	bool	true after the first window completes (stays true).
 getCurrent()	float	Latest signed amps. NAN before first reading.
 getCurrentClamped()	float	Latest clamped amps. NAN before first reading.
 Cost: Each update() blocks ~100 µs (one analogRead()).
@@ -424,11 +489,38 @@ Resolution, Accuracy, and Noise
 ADC LSB size vs current resolution
 For a shunt of R and gain G, one ADC count is:
 
-$$
-\Delta I = \frac{V_{\text{ref}}}{2^{\text{bits}} - 1} \cdot \frac{1}{R_{\text{shunt}} \times \text{Gain}}
-$$
-
-
+Δ
+I
+=
+V
+ref
+2
+bits
+−
+1
+⋅
+1
+R
+shunt
+×
+Gain
+ΔI= 
+2 
+bits
+ −1
+V 
+ref
+​
+ 
+​
+ ⋅ 
+R 
+shunt
+​
+ ×Gain
+1
+​
+ 
 Examples with R = 0.1 mΩ, G = 100, V_ref = 3.3 V:
 
 ADC bits	ΔI per LSB
@@ -436,6 +528,7 @@ ADC bits	ΔI per LSB
 12	81 mA
 14	20 mA
 16	5 mA
+[!NOTE]
 10-bit AVR boards cannot resolve currents below ~0.3 A with this shunt. For accurate low-current readings, use a 12-bit or external 16-bit ADC (ADS1115, ADS1118, MCP3421).
 
 Noise reduction
@@ -499,6 +592,7 @@ No String in the library. Sketches use F() macros for flash strings.
 No platform detection outside beginDefault(). Explicit begin() is platform-agnostic.
 
 Threading and interrupts
+[!WARNING]
 The library is not ISR-safe. All methods use micros(), analogRead(), and float state. Call them from loop() (or a low-priority thread on RTOS platforms).
 
 If you call feedACSample() from an ISR on ARM boards, verify that micros() is safe in interrupt context on your specific core (it is on SAMD, RP2040, and STM32).
@@ -511,7 +605,6 @@ Code size (AVR)	~6 KB
 Code size (ARM)	~12 KB
 Float vs double
 The library uses float (32-bit) everywhere except ampsSquareSum in the AC state machine, which uses double (64-bit on ARM, 32-bit on AVR). This avoids RMS drift on long-running sessions on ARM while staying compact on AVR.
-
 
 License
 MIT License.
@@ -536,5 +629,5 @@ THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+Questions, bugs, or feature requests? Open an issue. Contributions welcome — especially test reports from boards not listed in the Supported boards table.
 
-Questions, bugs, or feature requests? Open an issue. Contributions welcome — especially test reports from boards not listed in the "Supported boards" table.
