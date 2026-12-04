@@ -76,30 +76,14 @@ platforms.
 
 The following boards are tested or known to be compatible:
 
-  -------------------------------------------------------------------------------------
-  Board / Family                      ADC Resolution Notes
-  --------------------- ---------------------------- ----------------------------------
-  Arduino Uno / Nano /                        10-bit Use `analogReference(EXTERNAL)` if
-  Mega                                               Vref is not 5 V
-
-  Arduino Due / Zero /                        12-bit `beginDefault()` sets the
-  MKR                                                resolution
-
-  Adafruit Metro M4 /                         12-bit ARM SAMD51
-  Feather M4                                         
-
-  Raspberry Pi Pico /                         12-bit Earle Philhower core
-  RP2040                                             
-
-  STM32 (Blue Pill,                           12-bit STM32duino core
-  Black Pill, Nucleo)                                
-
-  ESP32 / ESP32-S3                            12-bit `analogReadResolution(12)` is
-                                                     applied
-
-  Teensy 3.x / 4.x                        10--16-bit Override
-                                                     `INA240_ADC_RESOLUTION_SETTABLE`
-                                                     before including the library
+| Board / Family | ADC Resolution | Notes |
+|---|---:|---|
+| Arduino Uno / Nano | 10-bit | Use `analogReference(EXTERNAL)` if the reference voltage (Vref) is not 5 V |
+| Arduino Due / Zero | 12-bit | `beginDefault()` configures the ADC resolution |
+| Adafruit Metro M4 / Feather M4 | 12-bit | ARM SAMD51 |
+| Raspberry Pi Pico | 12-bit | Requires the Earle Philhower RP2040 core |
+| STM32 (Blue Pill, Black Pill, Nucleo) | 12-bit | STM32duino core |
+| ESP32 / ESP32-S3 | 12-bit | `analogReadResolution(12)` is applied |
   -------------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------
