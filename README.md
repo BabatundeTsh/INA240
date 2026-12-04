@@ -385,118 +385,51 @@ Calculate the power dissipated by the shunt:
 
 ### Blocking reads
 
-  -------------------------------------------------------------------------------
-  Method                          Returns                 Description
-  ------------------------------- ----------------------- -----------------------
-  `readRawCounts(samples=16)`     `int32_t`               Returns averaged raw
-                                                          ADC counts.
-
-  `readAmps(samples=16)`          `float`                 Returns signed current
-                                                          in amperes.
-
-  `readAmpsSigned(samples=16)`    `float`                 Alias for `readAmps()`.
-
-  `readAmpsClamped(samples=16)`   `float`                 Clamps the result to ≥
-                                                          0 in unidirectional
-                                                          mode.
-  -------------------------------------------------------------------------------
+  | Method | Returns | Description |
+|---|---|---|
+| `readRawCounts(samples=16)` | `int32_t` | Returns averaged raw ADC counts. |
+| `readAmps(samples=16)` | `float` | Returns signed current in amperes. |
+| `readAmpsSigned(samples=16)` | `float` | Alias for `readAmps()`. |
+| `readAmpsClamped(samples=16)` | `float` | Clamps the result to ≥ 0 in unidirectional mode. |
 
 Each sample iteration blocks for approximately 100 µs on AVR. For
 example, `readAmps(16)` takes approximately 1.6 ms.
 
 ### Non-blocking sampler
 
-  --------------------------------------------------------------------------------
-  Method                           Returns                 Description
-  -------------------------------- ----------------------- -----------------------
-  `startMeasurement(samples=16)`   `void`                  Arms or restarts the
-                                                           sampler. Safe to call
-                                                           at any time.
-
-  `update()`                       `bool`                  Performs one ADC read;
-                                                           returns `true` when a
-                                                           measurement window
-                                                           completes.
-
-  `hasNewReading()`                `bool`                  One-shot flag; clears
-                                                           when called.
-
-  `hasReading()`                   `bool`                  Returns `true` after
-                                                           the first window
-                                                           completes and remains
-                                                           true.
-
-  `getCurrent()`                   `float`                 Latest signed current;
-                                                           `NAN` before the first
-                                                           reading.
-
-  `getCurrentClamped()`            `float`                 Latest clamped current;
-                                                           `NAN` before the first
-                                                           reading.
-  --------------------------------------------------------------------------------
+ | Method | Returns | Description |
+|---|---|---|
+| `startMeasurement(samples=16)` | `void` | Arms or restarts the sampler. Safe to call at any time. |
+| `update()` | `bool` | Performs one ADC read; returns `true` when a measurement window completes. |
+| `hasNewReading()` | `bool` | One-shot flag; clears when called. |
+| `hasReading()` | `bool` | Returns `true` after the first window completes and remains `true`. |
+| `getCurrent()` | `float` | Latest signed current; `NAN` before the first reading. |
+| `getCurrentClamped()` | `float` | Latest clamped current; `NAN` before the first reading. |
 
 Each `update()` call performs one `analogRead()` and takes approximately
 100 µs.
 
 ### AC measurement
 
-  -------------------------------------------------------------------------------
-  Method                      Returns                 Description
-  --------------------------- ----------------------- ---------------------------
-  `enableAC(ACConfig)`        `bool`                  Configures and enables AC
-                                                      analysis.
-
-  `disableAC()`               `void`                  Disables AC analysis; the
-                                                      last statistics remain
-                                                      readable.
-
-  `acEnabled()`               `bool`                  Indicates whether AC
-                                                      analysis is enabled.
-
-  `resetAC()`                 `void`                  Clears lock, periods,
-                                                      statistics and DC tracking;
-                                                      retains configuration.
-
-  `resetACStats()`            `void`                  Clears amplitude/RMS
-                                                      statistics; retains
-                                                      frequency lock.
-
-  `acLocked()`                `bool`                  Indicates whether frequency
-                                                      lock has been achieved.
-
-  `acActive()`                `bool`                  Indicates whether a signal
-                                                      is currently present.
-
-  `hasNewACLock()`            `bool`                  One-shot frequency-lock
-                                                      event flag.
-
-  `getFrequencyHz()`          `float`                 Frequency in Hz; `NAN` if
-                                                      not locked.
-
-  `getPeriodUs()`             `float`                 Averaged period in µs;
-                                                      `NAN` if not locked.
-
-  `getACAmplitudeA()`         `float`                 Half peak-to-peak amplitude
-                                                      of the AC component.
-
-  `getACPeakA()`              `float`                 Alias for
-                                                      `getACAmplitudeA()`.
-
-  `getRMSA()`                 `float`                 True RMS of the AC
-                                                      component.
-
-  `getDCMeanA()`              `float`                 Tracked DC mean; meaningful
-                                                      when `autoZero = true`.
-
-  `getACCrossings()`          `uint32_t`              Total zero crossings since
-                                                      reset.
-
-  `getACPeriodCount()`        `uint8_t`               Number of periods currently
-                                                      averaged (0--`avgPeriods`).
-
-  `feedACSample(rawCounts)`   `void`                  Feeds a raw ADC sample when
-                                                      `feedFromUpdate = false`.
-  -------------------------------------------------------------------------------
+| Method | Returns | Description |
+|---|---|---|
+| `enableAC(ACConfig)` | `bool` | Configures and enables AC analysis. |
+| `disableAC()` | `void` | Disables AC analysis; the last statistics remain readable. |
+| `acEnabled()` | `bool` | Indicates whether AC analysis is enabled. |
+| `resetAC()` | `void` | Clears lock, periods, statistics and DC tracking; retains configuration. |
+| `resetACStats()` | `void` | Clears amplitude/RMS statistics; retains frequency lock. |
+| `acLocked()` | `bool` | Indicates whether frequency lock has been achieved. |
+| `acActive()` | `bool` | Indicates whether a signal is currently present. |
+| `hasNewACLock()` | `bool` | One-shot frequency-lock event flag. |
+| `getFrequencyHz()` | `float` | Frequency in Hz; `NAN` if not locked. |
+| `getPeriodUs()` | `float` | Averaged period in µs; `NAN` if not locked. |
+| `getACAmplitudeA()` | `float` | Half peak-to-peak amplitude of the AC component. |
+| `getACPeakA()` | `float` | Alias for `getACAmplitudeA()`. |
+| `getRMSA()` | `float` | True RMS of the AC component. |
+| `getDCMeanA()` | `float` | Tracked DC mean; meaningful when `autoZero = true`. |
+| `getACCrossings()` | `uint32_t` | Total zero crossings since reset. |
+| `getACPeriodCount()` | `uint8_t` | Number of periods currently averaged (0–`avgPeriods`). |
+| `feedACSample(rawCounts)` | `void` | Feeds a raw ADC sample when `feedFromUpdate = false`. |
 
 ------------------------------------------------------------------------
 
@@ -505,29 +438,14 @@ Each `update()` call performs one `analogRead()` and takes approximately
 Six runnable examples are included. Open them from **File → Examples →
 INA240** in the Arduino IDE.
 
-  ---------------------------------------------------------------------------------------------
-                 \# Example                  Mode             Read Method    Demonstrates
-  ----------------- ------------------------ ---------------- -------------- ------------------
-                 01 `01_UniDC_Blocking`      Unidirectional   Blocking       Basic
-                                                                             positive-current
-                                                                             measurement
-
-                 02 `02_UniDC_NonBlocking`   Unidirectional   Non-blocking   One ADC read per
-                                                                             `loop()`
-
-                 03 `03_BiDC_Blocking`       Bidirectional    Blocking       Basic
-                                                                             signed-current
-                                                                             measurement
-
-                 04 `04_BiDC_NonBlocking`    Bidirectional    Non-blocking   Signed,
-                                                                             non-blocking
-                                                                             measurement
-
-                 05 `05_AC_RMS`              Bidirectional    Non-blocking   AC amplitude and
-                                                                             RMS
-
-                 06 `06_AC_Frequency`        Bidirectional    Non-blocking   AC frequency lock
-                                                                             and reporting
+ | # | Example | Mode | Read Method | Demonstrates |
+|---:|---|---|---|---|
+| 01 | `01_UniDC_Blocking` | Unidirectional | Blocking | Basic positive-current measurement |
+| 02 | `02_UniDC_NonBlocking` | Unidirectional | Non-blocking | One ADC read per `loop()` |
+| 03 | `03_BiDC_Blocking` | Bidirectional | Blocking | Basic signed-current measurement |
+| 04 | `04_BiDC_NonBlocking` | Bidirectional | Non-blocking | Signed, non-blocking measurement |
+| 05 | `05_AC_RMS` | Bidirectional | Non-blocking | AC amplitude and RMS |
+| 06 | `06_AC_Frequency` | Bidirectional | Non-blocking | AC frequency lock and reporting |
   ---------------------------------------------------------------------------------------------
 
 ### Example 05 --- AC RMS
@@ -635,11 +553,11 @@ Set hysteresis to approximately 25--50% of the expected peak amplitude.
 -   Too small: noise may cause false zero crossings.
 -   Too large: genuine crossings may be missed.
 
-    Expected Signal Peak   Suggested `hysteresisA`
-  ---------------------- -------------------------
-                     1 A               0.25--0.5 A
-                    10 A                    2--5 A
-                    50 A                  10--20 A
+ | Expected Signal Peak | Suggested `hysteresisA` |
+|---:|---:|
+| 1 A | 0.25–0.5 A |
+| 10 A | 2–5 A |
+| 50 A | 10–20 A |
 
 ### Choosing `minFreqHz` and `maxFreqHz`
 
@@ -647,24 +565,23 @@ Set the frequency range close to the expected signal frequency. The
 state machine rejects periods outside this range, helping prevent false
 locks caused by harmonics or noise.
 
-  Signal                    `minFreqHz`   `maxFreqHz`
-  ----------------------- ------------- -------------
-  50 Hz mains                        45            55
-  60 Hz mains                        55            65
-  Motor inverter                     20           200
-  Small BLDC (high RPM)             200          2000
-
+| Signal | `minFreqHz` | `maxFreqHz` |
+|---|---:|---:|
+| 50 Hz mains | 45 | 55 |
+| 60 Hz mains | 55 | 65 |
+| Motor inverter | 20 | 200 |
+| Small BLDC (high RPM) | 200 | 2000 |
 ### Choosing `avgPeriods`
 
 A higher period count generally gives smoother frequency readings but
 takes longer to achieve lock.
 
-    `avgPeriods`   Approx. Lock Time at 50 Hz   Approx. Jitter at 50 Hz
-  -------------- ---------------------------- -------------------------
-               1                        20 ms                   ±0.5 Hz
-               4                        80 ms                   ±0.1 Hz
-               8                       160 ms                  ±0.05 Hz
-              16                       320 ms                  ±0.02 Hz
+ | `avgPeriods` | Approx. Lock Time at 50 Hz | Approx. Jitter at 50 Hz |
+|---:|---:|---:|
+| 1 | 20 ms | ±0.5 Hz |
+| 4 | 80 ms | ±0.1 Hz |
+| 8 | 160 ms | ±0.05 Hz |
+| 16 | 320 ms | ±0.02 Hz |
 
 ### When `autoZero` is required
 
@@ -710,12 +627,12 @@ the current represented by one ADC count is:
 
 For a 0.1 mΩ shunt, gain of 100 V/V, and a 3.3 V ADC reference:
 
-    ADC Resolution   Current per LSB
-  ---------------- -----------------
-            10-bit            322 mA
-            12-bit             81 mA
-            14-bit             20 mA
-            16-bit              5 mA
+  | ADC Resolution | Current per LSB |
+|---:|---:|
+| 10-bit | 322 mA |
+| 12-bit | 81 mA |
+| 14-bit | 20 mA |
+| 16-bit | 5 mA |
 
 > **Note:** A 10-bit AVR ADC cannot resolve currents below approximately
 > 0.3 A with this shunt. For more accurate low-current readings,
@@ -738,66 +655,27 @@ For a 0.1 mΩ shunt, gain of 100 V/V, and a 3.3 V ADC reference:
 With a 12-bit ADC and 32-sample averaging, the following approximate
 peak-to-peak noise levels may be expected:
 
-  Test Condition                          Approx. Peak-to-Peak Noise
-  ------------------------------------- ----------------------------
-  Bench supply, shielded leads                               \~50 mA
-  Bench supply, long unshielded leads                       \~200 mA
-  Motor drive nearby                                  \~500 mA--2 A
-
-------------------------------------------------------------------------
+| Test Condition | Approx. Peak-to-Peak Noise |
+|---|---:|
+| Bench supply, shielded leads | ~50 mA |
+| Bench supply, long unshielded leads | ~200 mA |
+| Motor drive nearby | ~500 mA–2 A |
 
 ## Troubleshooting
-
-  -----------------------------------------------------------------------
-  Symptom                 Likely Cause            Suggested Fix
-  ----------------------- ----------------------- -----------------------
-  `beginDefault()`        `shuntOhms`, gain or    Verify that all
-  returns `false`         `vref` is ≤ 0, or       configuration arguments
-                          `adcMax` is 0           are valid and positive
-
-  `offsetCounts()` is far REF pins are not at     Check the reference
-  from mid-scale in       1.65 V                  divider and add a
-  bidirectional mode                              buffer
-
-  `offsetCounts()` is far REF pins are not at     Ground REF pins and
-  from 0 in               GND, or INA240 input    recalibrate
-  unidirectional mode     offset (`Vos`)          
-
-  `readAmps()` reads      Incorrect gain variant  Check the A1/A2/A3/A4
-  about 2× the expected                           suffix on the device
-  value                                           
-
-  `readAmps()` reads      Incorrect shunt value   Verify the shunt
-  about 10× the expected  (for example, 0.01 vs   marking and configured
-  value                   0.001)                  resistance
-
-  `getCurrent()` returns  First measurement       Continue calling
-  `NAN`                   window has not          `update()` until the
-                          completed               window completes; check
-                                                  `hasReading()`
-
-  `acLocked()` never      `autoZero` is disabled  Enable `autoZero` or
-  becomes `true`          with DC bias, or        reduce `hysteresisA`
-                          hysteresis is too large 
-
-  Frequency reads about   Missing crossings or    Adjust `hysteresisA`
-  half or 2× expected     noise crossings         and verify signal
-                                                  peak-to-peak amplitude
-
-  Frequency jitters by    `avgPeriods = 1`        Increase `avgPeriods`
-  several Hz                                      to 4--8
-
-  Current spikes with a   Sampling coincides with Synchronize sampling to
-  PWM load                PWM transitions         PWM (see below)
-
-  All readings are        INA240 OUT is           Check the output wiring
-  approximately zero      disconnected or the     and `beginDefault()`
-                          wrong pin is configured pin
-
-  Readings saturate near  Shunt is too large for  Reduce shunt resistance
-  `maxCurrent()`          the current range       or account for
-                                                  saturation
-  -----------------------------------------------------------------------
+| Symptom | Likely Cause | Suggested Fix |
+|---|---|---|
+| `beginDefault()` returns `false` | `shuntOhms`, gain or `vref` is ≤ 0, or `adcMax` is 0 | Verify that all configuration arguments are valid and positive. |
+| `offsetCounts()` is far from mid-scale in bidirectional mode | REF pins are not at 1.65 V | Check the reference divider and add a buffer. |
+| `offsetCounts()` is far from 0 in unidirectional mode | REF pins are not at GND, or INA240 input offset (`Vos`) | Ground REF pins and recalibrate. |
+| `readAmps()` reads about 2× the expected value | Incorrect gain variant | Check the A1/A2/A3/A4 suffix on the device. |
+| `readAmps()` reads about 10× the expected value | Incorrect shunt value (for example, 0.01 vs 0.001) | Verify the shunt marking and configured resistance. |
+| `getCurrent()` returns `NAN` | First measurement window has not completed | Continue calling `update()` until the window completes; check `hasReading()`. |
+| `acLocked()` never becomes `true` | `autoZero` is disabled with DC bias, or hysteresis is too large | Enable `autoZero` or reduce `hysteresisA`. |
+| Frequency reads about half or 2× expected | Missing crossings or noise crossings | Adjust `hysteresisA` and verify signal peak-to-peak amplitude. |
+| Frequency jitters by several Hz | `avgPeriods = 1` | Increase `avgPeriods` to 4–8. |
+| Current spikes with a PWM load | Sampling coincides with PWM transitions | Synchronize sampling to PWM (see below). |
+| All readings are approximately zero | INA240 OUT is disconnected or the wrong pin is configured | Check the output wiring and `beginDefault()` pin. |
+| Readings saturate near `maxCurrent()` | Shunt is too large for the current range | Reduce shunt resistance or account for saturation. |
 
 ### Sampling with PWM-driven loads
 
@@ -855,12 +733,12 @@ reported as safe on SAMD, RP2040 and STM32 cores.
 
 ### Memory footprint
 
-  Component               Approximate Size
-  --------------------- ------------------
-  INA240 object (AVR)            250 bytes
-  INA240 object (ARM)            250 bytes
-  Code size (AVR)                     6 KB
-  Code size (ARM)                    12 KB
+ | Component | Approximate Size |
+|---|---:|
+| INA240 object (AVR) | 250 bytes |
+| INA240 object (ARM) | 250 bytes |
+| Code size (AVR) | 6 KB |
+| Code size (ARM) | 12 KB |
 
 ### Float versus double
 
