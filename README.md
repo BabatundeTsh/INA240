@@ -260,65 +260,26 @@ To use unidirectional mode:
 ## Configuration Reference
 
 ### `INA240::Config`
-
-  -----------------------------------------------------------------------
-  Field                   Type                    Description
-  ----------------------- ----------------------- -----------------------
-  `pin`                   `uint8_t`               Analog pin connected to
-                                                  INA240 OUT
-
-  `shuntOhms`             `float`                 Shunt resistance in
-                                                  ohms (for example,
-                                                  `0.0001` = 0.1 mΩ)
-
-  `gain`                  `float`                 INA240 gain:
-                                                  `GAIN_A1=20`,
-                                                  `GAIN_A2=50`,
-                                                  `GAIN_A3=100`,
-                                                  `GAIN_A4=200`
-
-  `vref`                  `float`                 ADC reference voltage
-                                                  (3.3 V, 5.0 V or
-                                                  external AREF)
-
-  `adcMax`                `uint16_t`              ADC full-scale code
-                                                  (1023, 4095 or 65535)
-
-  `mode`                  `Mode`                  `Unidirectional` or
-                                                  `Bidirectional`
-  -----------------------------------------------------------------------
+| Field | Type | Description |
+|---|---|---|
+| `pin` | `uint8_t` | Analog pin connected to INA240 OUT |
+| `shuntOhms` | `float` | Shunt resistance in ohms (for example, `0.0001` = 0.1 mΩ) |
+| `gain` | `float` | INA240 gain: `GAIN_A1=20`, `GAIN_A2=50`, `GAIN_A3=100`, `GAIN_A4=200` |
+| `vref` | `float` | ADC reference voltage (3.3 V, 5.0 V or external AREF) |
+| `adcMax` | `uint16_t` | ADC full-scale code (1023, 4095 or 65535) |
+| `mode` | `Mode` | `Unidirectional` or `Bidirectional` |
 
 ### `INA240::ACConfig`
 
-  -----------------------------------------------------------------------
-  Field                   Type                    Description
-  ----------------------- ----------------------- -----------------------
-  `hysteresisA`           `float`                 Half of the minimum
-                                                  peak-to-peak current
-                                                  used for crossing
-                                                  detection
-
-  `minFreqHz`             `float`                 Lower frequency bound;
-                                                  periods outside this
-                                                  range are rejected
-
-  `maxFreqHz`             `float`                 Upper frequency bound
-
-  `avgPeriods`            `uint8_t`               Number of periods to
-                                                  average (1--16)
-
-  `autoZero`              `bool`                  Track and remove the DC
-                                                  mean; required when the
-                                                  load has DC bias
-
-  `dcTauSec`              `float`                 DC-tracking time
-                                                  constant, used when
-                                                  `autoZero` is enabled
-
-  `feedFromUpdate`        `bool`                  `true`: `update()`
-                                                  feeds AC analysis;
-                                                  `false`: call
-                                                  `feedACSample()`
+ | Field | Type | Description |
+|---|---|---|
+| `hysteresisA` | `float` | Half of the minimum peak-to-peak current used for crossing detection |
+| `minFreqHz` | `float` | Lower frequency bound; periods outside this range are rejected |
+| `maxFreqHz` | `float` | Upper frequency bound |
+| `avgPeriods` | `uint8_t` | Number of periods to average (1–16) |
+| `autoZero` | `bool` | Track and remove the DC mean; required when the load has DC bias |
+| `dcTauSec` | `float` | DC-tracking time constant, used when `autoZero` is enabled |
+| `feedFromUpdate` | `bool` | `true`: `update()` feeds AC analysis; `false`: call `feedACSample()` |
   -----------------------------------------------------------------------
 
 ### Platform macros
