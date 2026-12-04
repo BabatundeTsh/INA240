@@ -307,11 +307,11 @@ Choose it so the INA240 output remains within the usable ADC range.
 
 For REF = GND:
 
-\[
+
 R_{\text{shunt}} =
 \frac{V_{\text{ref}} - V_{\text{headroom}}}
 {\text{Gain} \times I_{\text{max}}}
-\]
+
 
 ### Bidirectional configuration
 
