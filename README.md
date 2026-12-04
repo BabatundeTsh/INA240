@@ -327,20 +327,13 @@ This helps keep the INA240 output clear of its output rails.
 
 ### Example configurations
 
-  ---------------------------------------------------------------------------------
-          Gain      Maximum         Vref Mode                    Shunt  Shunt Power
-                    Current                                 Resistance      at Imax
-  ------------ ------------ ------------ ---------------- ------------ ------------
-      100 (A3)         10 A        3.3 V Bidirectional         1.45 mΩ       0.15 W
-
-      100 (A3)        120 A        3.3 V Bidirectional          0.1 mΩ       1.44 W
-
-      100 (A3)         20 A        3.3 V Unidirectional        1.55 mΩ       0.62 W
-
-       50 (A2)         50 A        3.3 V Bidirectional         0.58 mΩ       1.45 W
-
-       20 (A1)          5 A        5.0 V Unidirectional          24 mΩ       0.60 W
-  ---------------------------------------------------------------------------------
+ | Gain | Maximum Current | Vref | Mode | Shunt Resistance | Shunt Power at Imax |
+|---|---:|---:|---|---:|---:|
+| 100 (A3) | 10 A | 3.3 V | Bidirectional | 1.45 mΩ | 0.15 W |
+| 100 (A3) | 120 A | 3.3 V | Bidirectional | 0.1 mΩ | 1.44 W |
+| 100 (A3) | 20 A | 3.3 V | Unidirectional | 1.55 mΩ | 0.62 W |
+| 50 (A2) | 50 A | 3.3 V | Bidirectional | 0.58 mΩ | 1.45 W |
+| 20 (A1) | 5 A | 5.0 V | Unidirectional | 24 mΩ | 0.60 W |
 
 ### Shunt power dissipation
 
@@ -360,75 +353,35 @@ Calculate the power dissipated by the shunt:
 
 ### Configuration
 
-  ----------------------------------------------------------------------------------------------------------
-  Method                                              Returns                 Description
-  --------------------------------------------------- ----------------------- ------------------------------
-  `begin(Config)`                                     `bool`                  Configure using a `Config`
-                                                                              struct. Returns `false` for
-                                                                              invalid arguments.
-
-  `begin(pin, R, gain, vref, adcMax, Mode)`           `bool`                  Configure using individual
-                                                                              arguments.
-
-  `begin(pin, R, gain, vref, adcMax, bool)`           `bool`                  Legacy overload (`true` =
-                                                                              bidirectional).
-
-  `beginDefault(pin, R, gain, vref=3.3, Mode=Bidi)`   `bool`                  Recommended setup; configures
-                                                                              ADC resolution and calls
-                                                                              `begin()`.
-
-  `configureADC(bits=DEFAULT_ADC_BITS)`               `void`                  Calls
-                                                                              `analogReadResolution(bits)`
-                                                                              on supported platforms.
-
-  `isReady()`                                         `bool`                  Returns `true` after
-                                                                              successful initialization.
-
-  `config()`                                          `const Config&`         Returns the active
-                                                                              configuration.
-
-  `mode()`                                            `Mode`                  Returns the current
-                                                                              measurement mode.
+| Method | Returns | Description |
+|---|---|---|
+| `begin(Config)` | `bool` | Configure using a `Config` struct. Returns `false` for invalid arguments. |
+| `begin(pin, R, gain, vref, adcMax, Mode)` | `bool` | Configure using individual arguments. |
+| `begin(pin, R, gain, vref, adcMax, bool)` | `bool` | Legacy overload (`true` = bidirectional). |
+| `beginDefault(pin, R, gain, vref=3.3, Mode=Bidi)` | `bool` | Recommended setup; configures ADC resolution and calls `begin()`. |
+| `configureADC(bits=DEFAULT_ADC_BITS)` | `void` | Calls `analogReadResolution(bits)` on supported platforms. |
+| `isReady()` | `bool` | Returns `true` after successful initialization. |
+| `config()` | `const Config&` | Returns the active configuration. |
+| `mode()` | `Mode` | Returns the current measurement mode. |
   ----------------------------------------------------------------------------------------------------------
 
 ### Offset and calibration
 
-  ---------------------------------------------------------------------------
-  Method                      Returns                 Description
-  --------------------------- ----------------------- -----------------------
-  `calibrate(samples=200)`    `bool`                  Measures zero-current
-                                                      offset. Call with no
-                                                      current flowing.
-
-  `setOffsetCounts(counts)`   `bool`                  Restores an offset (for
-                                                      example, from
-                                                      EEPROM/flash); rejects
-                                                      out-of-range values.
-
-  `offsetCounts()`            `int32_t`               Returns the current
-                                                      offset in ADC counts.
-  ---------------------------------------------------------------------------
+ | Method | Returns | Description |
+|---|---|---|
+| `calibrate(samples=200)` | `bool` | Measures zero-current offset. Call with no current flowing. |
+| `setOffsetCounts(counts)` | `bool` | Restores an offset (for example, from EEPROM/flash); rejects out-of-range values. |
+| `offsetCounts()` | `int32_t` | Returns the current offset in ADC counts. |
 
 ### Scaling constants and conversions
 
-  -----------------------------------------------------------------------
-  Method                  Returns                 Description
-  ----------------------- ----------------------- -----------------------
-  `ampsPerCount()`        `float`                 Amps per ADC LSB.
-
-  `voltsPerCount()`       `float`                 Volts per ADC LSB.
-
-  `maxCurrent()`          `float`                 Full-scale current
-                                                  magnitude (positive, or
-                                                  ± in bidirectional
-                                                  mode).
-
-  `ampsFromCounts(c)`     `float`                 Converts ADC counts to
-                                                  amperes.
-
-  `voltsFromCounts(c)`    `float`                 Converts ADC counts to
-                                                  volts.
-  -----------------------------------------------------------------------
+  | Method | Returns | Description |
+|---|---|---|
+| `ampsPerCount()` | `float` | Amps per ADC LSB. |
+| `voltsPerCount()` | `float` | Volts per ADC LSB. |
+| `maxCurrent()` | `float` | Full-scale current magnitude (positive, or ± in bidirectional mode). |
+| `ampsFromCounts(c)` | `float` | Converts ADC counts to amperes. |
+| `voltsFromCounts(c)` | `float` | Converts ADC counts to volts. |
 
 ### Blocking reads
 
