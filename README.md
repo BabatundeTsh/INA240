@@ -307,11 +307,17 @@ Choose it so the INA240 output remains within the usable ADC range.
 
 For REF = GND:
 
-\[
-R_{\text{shunt}} =
-\frac{V_{\text{ref}} - V_{\text{headroom}}}
-{\text{Gain} \times I_{\text{max}}}
-\]
+`\frac{V_{\text{ref}} - V_{\text{headroom}}}`{=tex} {`\text{Gain}`{=tex}
+`\times `{=tex}I\_{`\text{max}`{=tex}}} \]
+
+## Where
+
+-   (R\_{`\text{shunt}`{=tex}}) = Shunt resistance (Ω)
+-   (V\_{`\text{ref}`{=tex}}) = Available reference voltage (V)
+-   (V\_{`\text{headroom}`{=tex}}) = Reserved output voltage headroom
+    (V)
+-   (`\text{Gain}`{=tex}) = INA240 amplifier gain (V/V)
+-   (I\_{`\text{max}`{=tex}}) = Maximum measurable current (A)
 
 
 ### Bidirectional configuration
