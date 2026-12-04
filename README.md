@@ -92,26 +92,15 @@ The following boards are tested or known to be compatible:
 
 ### INA240 pinout
 
-  -----------------------------------------------------------------------
-  INA240 Pin              Function                Connection
-  ----------------------- ----------------------- -----------------------
-  VS                      Supply                  3.3 V or 5 V (operating
-                                                  range: 2.7--5.5 V)
-
-  GND                     Ground                  MCU GND
-
-  IN+                     Shunt input, positive   Load-side of shunt
-
-  IN−                     Shunt input, negative   Supply-side of shunt
-
-  OUT                     Analog output           MCU analog input (for
-                                                  example, A0)
-
-  REF1                    Reference 1             GND (unidirectional) or
-                                                  mid-supply
-                                                  (bidirectional)
-
-  REF2                    Reference 2             Same connection as REF1
+ | INA240 Pin | Function | Connection |
+|---|---|---|
+| VS | Supply | 3.3 V or 5 V (operating range: 2.7–5.5 V) |
+| GND | Ground | MCU GND |
+| IN+ | Shunt input, positive | Load-side of shunt |
+| IN− | Shunt input, negative | Supply-side of shunt |
+| OUT | Analog output | MCU analog input (for example, A0) |
+| REF1 | Reference 1 | GND (unidirectional) or mid-supply (bidirectional) |
+| REF2 | Reference 2 | Same connection as REF1 |
   -----------------------------------------------------------------------
 
 ### Unidirectional DC
