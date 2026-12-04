@@ -1,16 +1,14 @@
 
 # INA240 Arduino Library
 
-```{=html}
-<p align="center">
-```
-`<img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT License">`{=html}
-`<img src="https://img.shields.io/badge/Arduino-Compatible-00979D?logo=arduino&logoColor=white" alt="Arduino Compatible">`{=html}
-`<img src="https://img.shields.io/badge/PlatformIO-Ready-orange?logo=platformio&logoColor=white" alt="PlatformIO Ready">`{=html}
-`<img src="https://img.shields.io/badge/Dynamic%20Memory-None-brightgreen" alt="No Dynamic Memory">`{=html}
-```{=html}
-</p>
-```
+[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/your-username/INA240)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Author](https://img.shields.io/badge/author-Babatunde%20Tsh-purple.svg)](https://github.com/your-username)
+[![Arduino](https://img.shields.io/badge/Arduino-MEGA%20%7C%20ESP32%20%7C%20STM32%20%7C%20RP2040-teal.svg)](https://www.arduino.cc)
+[![Examples](https://img.shields.io/badge/examples-1-brightgreen.svg)](#-examples)
+
+</div>
+
 A compact, dependency-free Arduino library for Texas Instruments'
 **INA240 current-sense amplifier**. Measure DC current in unidirectional
 or bidirectional configurations, as well as AC RMS current and
