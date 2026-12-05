@@ -1,5 +1,15 @@
 #include "INA240.h"
 
+/* ============================ VERSION BANNER ============================ */
+#if defined(ARDUINO_ARCH_AVR)     || defined(ARDUINO_ARCH_ESP32)   || \
+    defined(ARDUINO_ARCH_ESP8266) || defined(ARDUINO_ARCH_SAMD)    || \
+    defined(ARDUINO_ARCH_STM32)   || defined(ARDUINO_ARCH_RP2040)
+  #pragma message("======================================================")
+  #pragma message("  FLOWMETER  v" VERSION_STRING "  by " AU)
+  #pragma message("  Arduino library for INA240 Sensor")
+  #pragma message("======================================================")
+#endif
+
 constexpr float    INA240::GAIN_A1;
 constexpr float    INA240::GAIN_A2;
 constexpr float    INA240::GAIN_A3;
