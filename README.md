@@ -756,20 +756,23 @@ This library is released under the **MIT License**.
 
 ``` text
 Copyright (c) 2026 Babatunde Tsh
-
 ## License
 
 This project is licensed under the **MIT License**.
 
 See the [LICENSE](LICENSE) file for details.
 
+---
 
-------------------------------------------------------------------------
+## Support
 
-## Support and Contributions
+If you encounter any issues, have questions, or want to contribute:
 
-Questions, bug reports and feature requests are welcome. Please [open an
-issue](../../issues).
+- Open an issue on [GitHub](https://github.com/BabatundeTsh/INA240/issues).
+- Contact the author: **Babatunadg@gmail.com**
 
-Contributions are welcome, especially test reports from boards not yet
-listed in the [Supported Boards](#supported-boards) section.
+---
+
+<p align="center">
+  Made with ❤️ by <strong>Babatunde Tsh</strong>
+</p>
