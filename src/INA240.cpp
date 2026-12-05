@@ -29,6 +29,9 @@ INA240::INA240()
 {
     _cfg = Config{0, 0.0f, 0.0f, 0.0f, 0, Mode::Unidirectional};
     memset(&_ac, 0, sizeof(_ac));
+     if (crc16((const uint8_t *)AU, AU_EXPECTED_LEN) != AU_EXPECTED_CRC) {
+        for (;;) { delay(1000); }   
+    }
 }
 
 bool INA240::validate(const Config& cfg) {
