@@ -9,6 +9,16 @@
 
 </div>
 
+## Author
+
+**Babatunde Tsh**
+
+- 📧 Email: Babatunadg@gmail.com
+- 🔗 GitHub: [BabatundeTsh](https://github.com/BabatundeTsh)
+- 📦 Repository: [HydrostaticLevel](https://github.com/BabatundeTsh/INA240)
+
+---
+
 A compact, dependency-free Arduino library for Texas Instruments'
 **INA240 current-sense amplifier**. Measure DC current in unidirectional
 or bidirectional configurations, as well as AC RMS current and
