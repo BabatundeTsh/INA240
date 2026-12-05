@@ -755,9 +755,6 @@ sessions on ARM while keeping the implementation compact on AVR.
 This library is released under the **MIT License**.
  
 Copyright (c) 2026 Babatunde Tsh
-## License
-
-This project is licensed under the **MIT License**.
 
 See the [LICENSE](LICENSE) file for details.
 
