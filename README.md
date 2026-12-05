@@ -15,7 +15,7 @@
 
 - 📧 Email: Babatunadg@gmail.com
 - 🔗 GitHub: [BabatundeTsh](https://github.com/BabatundeTsh)
-- 📦 Repository: [HydrostaticLevel](https://github.com/BabatundeTsh/INA240)
+- 📦 Repository: [INA240](https://github.com/BabatundeTsh/INA240)
 
 ---
 
