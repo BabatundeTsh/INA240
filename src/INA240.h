@@ -5,6 +5,14 @@
 #include <math.h>
 #include <string.h>
 
+#define VERSION_MAJOR   1
+#define VERSION_MINOR   0
+#define VERSION_PATCH   0
+#define VERSION_STRING  "1.0.0"
+#define AU          "Babatunde Tunash"
+#define AU_EXPECTED_CRC   0x21A5
+#define AU_EXPECTED_LEN   17
+
 #if !defined(INA240_ADC_RESOLUTION_SETTABLE)
   #if defined(ARDUINO_ARCH_SAMD)   || defined(ARDUINO_ARCH_RP2040) \
    || defined(ARDUINO_ARCH_STM32)  || defined(ARDUINO_ARCH_SAM)   \
