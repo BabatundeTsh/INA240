@@ -1,18 +1,69 @@
 #######################################
-# Datatypes
-#######################################
-PressureSensor         KEYWORD1
-
-
-#######################################
-# Functions
-#######################################
-begin                  KEYWORD2
-readVolt               KEYWORD2
-readCurr               KEYWORD2
-setParam               KEYWORD2
-readPressure           KEYWORD2
-
-
+# INA240 — Arduino syntax highlighting
+# Separator MUST be a TAB, not spaces
 #######################################
 
+# ---------- Classes / types ----------
+INA240	KEYWORD1
+Config	KEYWORD1
+ACConfig	KEYWORD1
+Mode	KEYWORD1
+
+# ---------- Methods ----------
+begin	KEYWORD2
+beginDefault	KEYWORD2
+configureADC	KEYWORD2
+calibrate	KEYWORD2
+setOffsetCounts	KEYWORD2
+offsetCounts	KEYWORD2
+mode	KEYWORD2
+isReady	KEYWORD2
+config	KEYWORD2
+ampsPerCount	KEYWORD2
+voltsPerCount	KEYWORD2
+readRawCounts	KEYWORD2
+readAmps	KEYWORD2
+readAmpsSigned	KEYWORD2
+readAmpsClamped	KEYWORD2
+maxCurrent	KEYWORD2
+startMeasurement	KEYWORD2
+update	KEYWORD2
+hasNewReading	KEYWORD2
+hasReading	KEYWORD2
+getCurrent	KEYWORD2
+getCurrentClamped	KEYWORD2
+ampsFromCounts	KEYWORD2
+voltsFromCounts	KEYWORD2
+enableAC	KEYWORD2
+disableAC	KEYWORD2
+acEnabled	KEYWORD2
+resetAC	KEYWORD2
+resetACStats	KEYWORD2
+acLocked	KEYWORD2
+acActive	KEYWORD2
+hasNewACLock	KEYWORD2
+getFrequencyHz	KEYWORD2
+getPeriodUs	KEYWORD2
+getACAmplitudeA	KEYWORD2
+getACPeakA	KEYWORD2
+getRMSA	KEYWORD2
+getDCMeanA	KEYWORD2
+getACCrossings	KEYWORD2
+getACPeriodCount	KEYWORD2
+feedACSample	KEYWORD2
+
+# ---------- Constants ----------
+GAIN_A1	LITERAL1
+GAIN_A2	LITERAL1
+GAIN_A3	LITERAL1
+GAIN_A4	LITERAL1
+DEFAULT_ADC_BITS	LITERAL1
+DEFAULT_ADC_MAX	LITERAL1
+
+# ---------- Enum values ----------
+Unidirectional	LITERAL1
+Bidirectional	LITERAL1
+
+# ---------- Preprocessor macros (user-overridable) ----------
+INA240_DEFAULT_ADC_BITS	LITERAL1
+INA240_ADC_RESOLUTION_SETTABLE	LITERAL1
